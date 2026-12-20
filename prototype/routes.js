@@ -22,4 +22,28 @@ export const SCREENS = {
 
 // Enlaces: en qué pantalla (on), qué elemento (match.text o match.selector) y a qué ruta va (to).
 // to: 'back' = history.back().
-export const LINKS = [];
+export const LINKS = [
+  // Onboarding
+  { on: 'first-launch', match: { text: 'New investor' },      to: 'signup' },
+  { on: 'first-launch', match: { text: 'I have an account' }, to: 'login' },
+
+  { on: 'login',        match: { text: 'Log in' },            to: 'portfolio' },
+  { on: 'login',        match: { text: 'Google' },            to: 'portfolio' },
+  { on: 'login',        match: { text: 'Meta' },              to: 'portfolio' },
+  { on: 'login',        match: { text: 'Apple' },             to: 'portfolio' },
+  { on: 'login',        match: { text: 'Create account' },    to: 'signup' },
+
+  { on: 'signup',       match: { text: 'Create account' },    to: 'survey-intro' },
+  { on: 'signup',       match: { text: 'Google' },            to: 'survey-intro' },
+  { on: 'signup',       match: { text: 'Meta' },              to: 'survey-intro' },
+  { on: 'signup',       match: { text: 'Apple' },             to: 'survey-intro' },
+  { on: 'signup',       match: { text: 'Log in' },            to: 'login' },
+  { on: 'signup',       match: { text: '←' },                 to: 'back' },
+
+  { on: 'survey-intro', match: { text: "Yes, let's go" },     to: 'survey' },
+  { on: 'survey-intro', match: { text: 'Maybe later' },       to: 'portfolio' },
+  { on: 'survey-intro', match: { text: '←' },                 to: 'back' },
+
+  { on: 'survey',       match: { text: 'Continue' },          to: 'portfolio' },
+  { on: 'survey',       match: { text: '←' },                 to: 'back' },
+];

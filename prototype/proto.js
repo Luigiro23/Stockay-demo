@@ -1,5 +1,5 @@
 // Capa de navegación del prototipo. Se inyecta en cada pantalla con build.mjs.
-import { SCREENS } from './routes.js';
+import { SCREENS, LINKS } from './routes.js';
 
 // Los cambios visuales se hacen con atributos data-proto-* y una hoja de estilos
 // propia con !important, para que los re-renderizados de la plantilla no los pisen.
@@ -122,6 +122,72 @@ function apply(force = false) {
   fittedDevice = device;
   return true;
 }
+
+// ── Navegación ────────────────────────────────────────────────────────
+// Texto visible de un elemento: sus textos sueltos unidos por un espacio, sin espacios de sobra.
+function textOf(el) {
+  const parts = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const t = node.nodeValue.replace(/\s+/g, ' ').trim();
+    if (t) parts.push(t);
+  }
+  return parts.join(' ');
+}
+
+// Compara contra el texto visible. Se admite un icono de un carácter delante
+// ("G Google", "f Meta"), que es como vienen los botones sociales de las plantillas.
+function matchesText(el, text) {
+  const t = textOf(el);
+  if (t === text) return true;
+  const space = t.indexOf(' ');
+  return space > 0 && [...t.slice(0, space)].length === 1 && t.slice(space + 1) === text;
+}
+
+function matches(el, match) {
+  if (match.selector) return el.matches(match.selector);
+  if (match.text != null) return matchesText(el, match.text);
+  return false;
+}
+
+function navigate(to) {
+  if (to === 'back') {
+    history.back();
+    return;
+  }
+  const screen = SCREENS[to];
+  if (!screen) {
+    console.warn('[proto] ruta desconocida:', to);
+    return;
+  }
+  const here = SCREENS[currentRoute()];
+  if (here && here.file === screen.file) {
+    location.hash = to; // mismo archivo: solo cambia el hash, sin recarga
+  } else {
+    location.href = screen.file + '#' + to;
+  }
+}
+
+// Listener delegado en fase de captura: se recorre composedPath() desde el elemento
+// pulsado hacia afuera y se usa el primer enlace del mapa que coincida.
+document.addEventListener('click', (event) => {
+  const route = currentRoute();
+  const links = LINKS.filter((link) => link.on === route);
+  for (const el of event.composedPath()) {
+    if (!(el instanceof Element)) continue;
+    if (el === document.body) break;
+    const link = links.find((l) => matches(el, l.match));
+    if (link) {
+      event.preventDefault();
+      event.stopPropagation();
+      navigate(link.to);
+      return;
+    }
+  }
+  // Los enlaces vacíos de las plantillas (href="#") borrarían la ruta del hash.
+  const anchor = event.target instanceof Element && event.target.closest('a[href="#"]');
+  if (anchor) event.preventDefault();
+}, true);
 
 // El runtime de la plantilla desempaqueta y reemplaza el documento de forma asíncrona,
 // así que se observa el documento entero y se reaplica cuando algo cambia.
