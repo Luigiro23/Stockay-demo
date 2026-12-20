@@ -74,6 +74,15 @@ export const LINKS = [
   { on: 'quiz-wrong',   match: { text: '✕' },                 to: 'lessons' },
   { on: 'quiz-results', match: { text: '✕' },                 to: 'lessons' },
 
+  // Portfolio, Market, Stock y Settings.
+  // Las filas y el engrane no tienen texto propio: se identifican por su nodo de plantilla
+  // (data-dc-tpl), acotado a la vista donde aparecen. Si se re-exporta el diseño, revisar.
+  { on: 'portfolio',    match: { selector: '[data-screen-label="Portfolio — dashboard"] [data-dc-tpl="40"]' }, to: 'stock-mu' }, // filas de "Your stocks"
+  { on: 'portfolio',    match: { selector: '[data-screen-label="Portfolio — dashboard"] [data-dc-tpl="19"]' }, to: 'settings' }, // engrane del encabezado
+  { on: 'market',       match: { selector: '[data-screen-label="Watchlist tab"] [data-dc-tpl="201"]' },        to: 'stock-mu' }, // filas de la Watchlist
+  { on: 'stock-mu',     match: { text: '←' },                 to: 'back' },
+  { on: 'settings',     match: { text: 'Log out' },           to: 'first-launch' },
+
   // Barra inferior: Learn / Portfolio / Market en todas las pantallas que la tienen.
   ...TAB_BAR_SCREENS.flatMap((on) => [
     { on, match: { text: 'Learn' },     to: 'lessons' },
