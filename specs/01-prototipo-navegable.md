@@ -1,6 +1,6 @@
 # SPEC 01 — Prototipo navegable de Stockay a partir de las plantillas
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** ninguno
 > **Fecha:** 2026-12-19
 > **Objetivo:** Unir las plantillas de `templates/` en un prototipo web navegable, idéntico a los diseños y con datos falsos, que se pueda abrir desde un teléfono en la red local para presentar la app.
