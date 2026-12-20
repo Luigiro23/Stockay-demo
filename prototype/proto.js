@@ -172,7 +172,9 @@ function navigate(to) {
 // pulsado hacia afuera y se usa el primer enlace del mapa que coincida.
 document.addEventListener('click', (event) => {
   const route = currentRoute();
-  const links = LINKS.filter((link) => link.on === route);
+  // Un enlace a la pantalla actual no haría nada: se deja pasar el clic a la plantilla
+  // (por ejemplo, la pestaña "Market" del selector Market/Watchlist).
+  const links = LINKS.filter((link) => link.on === route && link.to !== route);
   for (const el of event.composedPath()) {
     if (!(el instanceof Element)) continue;
     if (el === document.body) break;
