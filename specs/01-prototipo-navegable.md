@@ -113,7 +113,7 @@ Cualquier elemento que no esté en la tabla y no tenga interacción propia en la
 
 ## Plan de implementación
 
-1. [ ] Crear `prototype/build.mjs` (Node, sin dependencias): copia las 7 plantillas de `templates/` a `prototype/screens/` con los nombres nuevos e inyecta `<script type="module" src="../proto.js"></script>` antes de `</body>`. Añadir `prototype/proto.js` vacío. Prueba manual: `node prototype/build.mjs` y luego abrir cualquier `screens/*.html`. Se ve igual que el original.
+1. [X] Crear `prototype/build.mjs` (Node, sin dependencias): copia las 7 plantillas de `templates/` a `prototype/screens/` con los nombres nuevos e inyecta `<script type="module" src="../proto.js"></script>` antes de `</body>`. Añadir `prototype/proto.js` vacío. Prueba manual: `node prototype/build.mjs` y luego abrir cualquier `screens/*.html`. Se ve igual que el original.
 2. [ ] Crear `prototype/index.html`, que redirige a `screens/onboarding.html#first-launch`. Crear `prototype/routes.js` con `SCREENS` completo y `LINKS` vacío. Prueba manual: `npx serve prototype` y abrir `/`. Llega a Onboarding.
 3. [ ] En `proto.js`: esperar a que el runtime de la plantilla termine de pintar (MutationObserver con `[data-screen-label]`) y, si la ruta tiene `frame`, mostrar solo ese frame y ocultar el resto del lienzo y sus títulos. Prueba manual: `onboarding.html#login` muestra únicamente Log in.
 4. [ ] En `proto.js`: ajuste al viewport. Si el ancho es ≤ 500 px, se quitan el bisel y el radio, y la pantalla se escala a todo el ancho. En escritorio, el frame se ve centrado con su marco. Prueba manual: modo responsive del navegador (393×852) y escritorio.
